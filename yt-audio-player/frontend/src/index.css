@@ -1,0 +1,154 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #0f0f0f;
+  color: #f1f1f1;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  padding: 1rem;
+}
+
+header form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+header input {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #1c1c1c;
+  color: inherit;
+}
+
+header button {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  background: #ff4f4f;
+  color: #fff;
+  cursor: pointer;
+}
+
+.error {
+  color: #ff8080;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 0 1rem 6rem;
+}
+
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.results ul,
+.queue ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.results li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #1c1c1c;
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+.results li img {
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.results .meta,
+.player .meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.results .meta strong,
+.player .meta strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.results .meta span,
+.player .meta span {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.results button,
+.queue button {
+  background: #2a2a2a;
+  border: none;
+  color: inherit;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+
+.queue li.active button {
+  color: #ff4f4f;
+  font-weight: bold;
+}
+
+.player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: #181818;
+  border-top: 1px solid #2a2a2a;
+}
+
+.player .controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.player .controls button {
+  background: #2a2a2a;
+  border: none;
+  color: inherit;
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+}
+
+.player .controls button:disabled {
+  opacity: 0.4;
+}
